@@ -1,0 +1,18 @@
+# Smithery: run this server locally over stdio via npx.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      paycheckApiKey:
+        type: string
+        description: "Optional prepaid key (sk_live_...). Leave empty to use the free preview."
+    required: []
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'stablecoin-paycheck-mcp'],
+      env: config.paycheckApiKey ? { PAYCHECK_API_KEY: config.paycheckApiKey } : {}
+    })
+  exampleConfig:
+    paycheckApiKey: ""

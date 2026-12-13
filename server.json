@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Verticle51/stablecoin-paycheck",
+  "title": "Stablecoin Payment Check",
+  "description": "Verify USDT/USDC payments on Tron TRC20, Base, Ethereum, BSC, Solana and validate crypto addresses.",
+  "version": "1.0.0",
+  "websiteUrl": "https://paycheck-api-2rrb.onrender.com",
+  "repository": {
+    "url": "https://github.com/Verticle51/stablecoin-paycheck-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "stablecoin-paycheck-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PAYCHECK_API_KEY",
+          "description": "Optional prepaid key (sk_live_...). Without it the server uses the free, rate-limited preview.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

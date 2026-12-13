@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stablecoin-paycheck"
+version = "1.0.0"
+description = "Verify USDT/USDC payments (Tron TRC20, Ethereum, Base, BSC, Polygon, Arbitrum, Solana) and validate crypto addresses. Zero dependencies, sync + async, free preview."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Eron Sherman" }]
+keywords = [
+  "usdt", "usdc", "stablecoin", "trc20", "tron", "usdt-trc20", "crypto-payments", "payment-verification",
+  "verify-payment", "crypto-address-validation", "address-validator", "wallet", "ofac", "base", "solana",
+  "ethereum", "bsc", "polygon", "arbitrum", "x402", "trading-bot", "ai-agents",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://paycheck-api-2rrb.onrender.com"
+Documentation = "https://paycheck-api-2rrb.onrender.com/docs"
+Source = "https://github.com/Verticle51/stablecoin-paycheck-mcp/tree/main/python"
+Issues = "https://github.com/Verticle51/stablecoin-paycheck-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["stablecoin_paycheck"]
+
+[tool.hatch.build.targets.sdist]
+include = ["stablecoin_paycheck", "README.md", "LICENSE", "tests"]
