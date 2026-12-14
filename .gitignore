@@ -4,3 +4,6 @@ node_modules/
 python/dist/
 __pycache__/
 .pytest_cache/
+
+# keep the built plugin zip
+!woocommerce/stablecoin-payment-check.zip
