@@ -41,6 +41,10 @@ add_action(
 
 add_action( 'plugins_loaded', 'spc_init', 11 );
 
+// Must be registered at load time: WooCommerce fires `woocommerce_blocks_loaded` during plugins_loaded
+// (priority 10), i.e. before spc_init runs.
+add_action( 'woocommerce_blocks_loaded', 'spc_register_blocks_support' );
+
 /**
  * Boot the plugin once WooCommerce is loaded.
  */
@@ -66,7 +70,6 @@ function spc_init() {
 	add_filter( 'cron_schedules', 'spc_cron_schedules' );
 	add_action( 'init', 'spc_ensure_cron' );
 
-	add_action( 'woocommerce_blocks_loaded', 'spc_register_blocks_support' );
 	add_filter( 'plugin_action_links_' . plugin_basename( SPC_FILE ), 'spc_action_links' );
 }
 
