@@ -1,6 +1,6 @@
-=== Stablecoin Payment Check – Accept USDT & USDC for WooCommerce ===
+=== Stablecoin Payment Check – USDT & USDC Crypto Payments for WooCommerce ===
 Contributors: verticle51
-Tags: usdt, usdc, crypto payments, stablecoin, trc20
+Tags: crypto, usdt, usdc, cryptocurrency, payment gateway
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,22 +8,30 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Accept USDT and USDC straight to your wallet. Orders are marked paid automatically once the payment is confirmed on-chain.
+Accept USDT (TRC20) and USDC crypto payments in WooCommerce. 0% fees, paid straight to your own wallet, orders confirmed automatically.
 
 == Description ==
 
-**Get paid in USDT or USDC, and let WooCommerce confirm the payment for you.**
+**Accept USDT and USDC crypto payments with 0% transaction fees, straight to your own wallet, and let WooCommerce confirm every payment for you.**
+
+No payment processor, no KYC, no account that can be frozen, and no percentage taken from your sales. A crypto payment gateway that charges 1% costs you $10 on a $1,000 order; confirming the same order with this plugin costs a few cents.
 
 Customers choose a stablecoin and network at checkout, see the exact amount and your wallet address, and pay from any wallet or exchange. The plugin watches for that payment and **marks the order paid automatically** as soon as it is confirmed on the blockchain. No more refreshing a block explorer or asking customers for screenshots.
 
 = Why store owners use it =
 
+* **0% transaction fees.** You keep 100% of every payment. Confirming a payment costs a few cents per order, not a percentage.
+* **Non-custodial, no KYC.** No sign-up with a payment processor, no identity checks, no frozen balances or payout holds.
 * **Paid straight to your wallet.** Funds never pass through this plugin or any payment processor. There is nothing to withdraw and no account to be frozen.
 * **Automatic order confirmation.** The order moves to Processing by itself once the payment has enough confirmations, and the transaction link is saved in the order notes.
 * **One payment, one order.** Every order gets a unique amount (for example 29.990347 USDT), so payments are matched to the right customer, and a transaction can never complete two orders.
 * **Safe by default.** A payment that does not match exactly is never auto-accepted; you get an order note to review instead. Your wallet addresses are checked for typos, wrong networks and sanctioned wallets when you save settings.
 * **Late payments are caught.** If a customer pays after the payment window, the order is restored automatically (up to 24 hours).
 * **Works with the classic checkout and the new block checkout**, plus High-Performance Order Storage.
+
+= Accept USDT TRC20 in WooCommerce =
+
+USDT on Tron (TRC20) is the most used stablecoin payment rail in the world because fees are low and transfers settle in seconds. Most WooCommerce crypto gateways either skip Tron or route payments through their own custody. This plugin accepts USDT TRC20 directly to your Tron wallet and waits for Tron's 19-block (solidified) finality before marking an order paid.
 
 = Supported coins and networks =
 
@@ -44,7 +52,7 @@ Your store currency must be USD (USDT and USDC are US-dollar stablecoins).
 The plugin is free. Payment checks run on the Stablecoin Payment Check API:
 
 * **Trial mode (no key):** a few free checks per day, for testing.
-* **Live stores:** prepaid packs from $15 for 5,000 checks, bought by card at [paycheck-api-2rrb.onrender.com](https://paycheck-api-2rrb.onrender.com/#pricing). A typical order uses about 5–30 checks while the customer pays.
+* **Live stores:** prepaid packs from $15 for 5,000 checks, bought by card at [paycheck-api-2rrb.onrender.com](https://paycheck-api-2rrb.onrender.com/#pricing). A typical order uses about 5–30 checks while the customer pays, so confirming an order costs roughly 2–9 cents. No monthly fee and no percentage of your sales.
 
 == External services ==
 
@@ -71,6 +79,18 @@ The service only reads public blockchain data; it never holds, moves or has acce
 5. Tick **Enable** and save. Place a small test order to see it working.
 
 == Frequently Asked Questions ==
+
+= How much does it cost per order? =
+
+The plugin is free. Each order uses about 5–30 payment checks while the customer pays; at $15 per 5,000 checks that is roughly 2–9 cents per order, whatever the order value. There are no transaction fees and no monthly fee.
+
+= Do I need KYC or a merchant account? =
+
+No. You only need a wallet address you control on each network you want to accept. There is no processor account to open, verify or have frozen.
+
+= How is this different from a crypto payment processor? =
+
+Processors such as CoinGate or NOWPayments receive the money first and pay you out, usually for a percentage fee. With this plugin the customer pays your own wallet directly and the plugin only confirms that the payment arrived.
 
 = Does the plugin or the service hold my money? =
 
