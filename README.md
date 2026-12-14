@@ -5,7 +5,7 @@
 ![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
-[![Verticle51/stablecoin-paycheck-mcp MCP server](https://glama.ai/mcp/servers/Verticle51/stablecoin-paycheck-mcp/badge)](https://glama.ai/mcp/servers/Verticle51/stablecoin-paycheck-mcp)
+[![Verticle51/stablecoin-paycheck-mcp MCP server](https://glama.ai/mcp/servers/Verticle51/stablecoin-paycheck-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Verticle51/stablecoin-paycheck-mcp)
 
 **Payment and order confirmation for apps, stores, bots and AI agents that accept stablecoins.**
 
@@ -50,6 +50,9 @@ Add this to your MCP config (`claude_desktop_config.json`, `.cursor/mcp.json`, â
 ```
 
 Leave `PAYCHECK_API_KEY` empty to try it on the free preview.
+
+### Try it on Glama
+On the [Glama listing](https://glama.ai/mcp/servers/Verticle51/stablecoin-paycheck-mcp) you can browse the server's tools and check its quality score, then test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
 
 ### Claude Code
 
