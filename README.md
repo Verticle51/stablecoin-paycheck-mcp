@@ -1,21 +1,31 @@
-# Stablecoin Payment Check — MCP server & SDK (USDT TRC20 verify, USDC payment check, crypto address validation)
+# Stablecoin Payment Check: confirm a customer paid for an order (USDT/USDC, 7 chains)
 
 [![npm](https://img.shields.io/npm/v/stablecoin-paycheck-mcp)](https://www.npmjs.com/package/stablecoin-paycheck-mcp)
 [![PyPI](https://img.shields.io/pypi/v/stablecoin-paycheck)](https://pypi.org/project/stablecoin-paycheck/)
 ![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
-**Did the customer actually pay?** One call verifies a **USDT or USDC payment** on **Tron (TRC20)**, **Ethereum (ERC20)**, **Base**, **BSC (BEP20)**, **Polygon**, **Arbitrum** and **Solana**. You get `paid`, `partial`, `overpaid`, `confirming`, `pending`, `failed` or `already_claimed`, plus the tx hash, sender, confirmations and an explorer link.
+**Payment and order confirmation for apps, stores, bots and AI agents that accept stablecoins.**
 
-A second tool **validates crypto addresses** before you send: checksum, which networks the address belongs to, a **wrong-network warning** (a `0x…` address given for TRC20, for example), memo/destination-tag requirements and an **OFAC sanctioned-wallet** match.
+You sent a customer an invoice or a checkout page. Did they pay? One call answers that: **paid, pending, confirming, partial or overpaid**, with the transaction, the sender, the confirmations and an explorer link. A second call **checks a recipient's address** before you send money, so funds don't go to a wrong-network, memo-less or sanctioned wallet.
 
-- **MCP server** for Claude Desktop, Cursor, Windsurf, Cline and any MCP client, plus a **typed JS/TS SDK** in the same package
-- **Zero runtime dependencies.** Node 18+.
-- **Works without an API key.** It falls back to the free `/preview` endpoint (a few real calls per day per IP). Set `PAYCHECK_API_KEY` for production volume.
-- **Read-only and non-custodial.** It never touches wallets or funds.
-- **Replay guard.** Pass `reference` (your order ID) and one on-chain transfer can only ever pay one order.
+### What people use it for
+- **Fulfil orders safely.** Ship, unlock a download, activate a subscription or credit an account only once the payment has really arrived.
+- **Live payment status** on a checkout or invoice page. Poll until it's paid; identical requests within a few seconds are cached.
+- **Invoice reconciliation.** Match each expected amount to the transfer that paid it, exactly once: pass your order ID as `reference` and one transfer can never pay two orders.
+- **Safe payouts and withdrawals.** Validate the recipient's details: checksum, correct network (a `0x…` address entered for TRC20, for example), required memo or destination tag, and an OFAC sanctions match.
+- **AI agents.** A read-only tool to answer "did this customer pay?" from Claude, Cursor or any MCP client.
 
-Backed by the hosted API at **https://paycheck-api-2rrb.onrender.com** ([OpenAPI](https://paycheck-api-2rrb.onrender.com/openapi.json) · [docs](https://paycheck-api-2rrb.onrender.com/docs) · [llms.txt](https://paycheck-api-2rrb.onrender.com/llms.txt)).
+### What's underneath
+- **Payment rails:** USDT and USDC on **Tron (TRC20)**, **Ethereum (ERC20)**, **Base**, **BSC (BEP20)**, **Polygon**, **Arbitrum** and **Solana**, with sensible confirmation defaults per chain.
+- **Address checks:** EVM chains, Tron, Bitcoin, Litecoin, Dogecoin, Solana, XRP and TON.
+- **Read-only and non-custodial.** It never holds or moves funds and needs no wallet connection. It checks stablecoin payments only, not card or bank payments.
+
+### Ways to use it
+- **MCP server** for Claude Desktop, Cursor, Windsurf, Cline and any MCP client, plus a **typed JS/TS SDK** in the same package. Zero runtime dependencies, Node 18+.
+- **Python:** `pip install stablecoin-paycheck`
+- **REST API** at **https://paycheck-api-2rrb.onrender.com** ([OpenAPI](https://paycheck-api-2rrb.onrender.com/openapi.json) · [docs](https://paycheck-api-2rrb.onrender.com/docs) · [llms.txt](https://paycheck-api-2rrb.onrender.com/llms.txt))
+- **Works without an API key.** Calls fall back to the free `/preview` endpoint, a few real calls per day. Set `PAYCHECK_API_KEY` for production volume.
 
 ---
 

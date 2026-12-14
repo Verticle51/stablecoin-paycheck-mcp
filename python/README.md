@@ -1,6 +1,8 @@
-# stablecoin-paycheck: verify USDT/USDC payments & validate crypto addresses in Python
+# stablecoin-paycheck: confirm a customer paid for an order in Python (USDT/USDC, 7 chains)
 
-**Did the customer pay?** Verify a **USDT TRC20**, **USDC on Base** or any USDT/USDC payment on **Tron, Ethereum, Base, BSC, Polygon, Arbitrum and Solana** with one call. Validate **crypto addresses** before sending: checksum, network detection, wrong-network warning, memo requirement and OFAC flag.
+**Payment and order confirmation for Python apps, bots and agents that accept stablecoins.** One call tells you whether a customer actually paid for an order: **paid, pending, confirming, partial or overpaid**, with the transaction, sender and confirmations. A second call checks a recipient's address (checksum, correct network, memo, OFAC flag) before you send money.
+
+Rails underneath: USDT and USDC on **Tron (TRC20), Ethereum, Base, BSC, Polygon, Arbitrum and Solana**. It's read-only and checks stablecoin payments only (not cards or banks).
 
 - **Zero dependencies.** Standard library only, Python 3.9+.
 - **Sync and async** clients (`Paycheck`, `AsyncPaycheck`).

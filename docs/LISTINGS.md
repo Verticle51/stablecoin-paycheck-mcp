@@ -1,159 +1,139 @@
-# Listing & launch copy pack
+# Listing & launch copy
 
-All copy points to **https://paycheck-api-2rrb.onrender.com**. Package names:
-- npm: `stablecoin-paycheck-mcp`
-- PyPI: `stablecoin-paycheck`
-- MCP Registry: `io.github.Verticle51/stablecoin-paycheck`
+**Positioning:** payment and order confirmation for apps, stores, bots and AI agents that accept stablecoins. Lead with the job (did the customer pay for this order? is this recipient address safe?), then explain the rails: USDT/USDC on Tron, Ethereum, Base, BSC, Polygon, Arbitrum and Solana. Always say "stablecoin" early. It does not verify card or bank payments.
+
+**Live details**
+- **API:** https://paycheck-api-2rrb.onrender.com. Free `POST /preview` (5 real calls per day per IP).
+- **npm:** `stablecoin-paycheck-mcp`, which is the MCP server plus a JS/TS SDK (`npx -y stablecoin-paycheck-mcp`)
+- **PyPI:** `stablecoin-paycheck`
+- **MCP Registry:** `io.github.Verticle51/stablecoin-paycheck`
+- **Pricing:**
+  - Prepaid packs by card: $15 for 5,000 checks, $39 for 15,000, $99 for 50,000
+  - RapidAPI "Payment Check": Basic free (50/mo), Pro $15 (5,000/mo), Ultra $39 (20,000/mo)
+  - x402: $0.003 per payment check, $0.001 per address check, USDC on Base
+
+Skipped: n8n, Smithery, mcp.so, x402eco, public-apis.
 
 ---
 
-## 1. Official MCP Registry
-Nothing to paste: `server.json` in this repo is the listing. Publish with `mcp-publisher publish` (see PUBLISH.md).
+## 1. Official MCP Registry ✅ (published)
+`server.json` is the listing. For new versions, see PUBLISH.md.
 
-## 2. Smithery (smithery.ai → Publish server → connect GitHub repo)
-`smithery.yaml` is in the repo root.
-- **Display name:** Stablecoin Payment Check
-- **Short description:** Verify USDT/USDC payments on Tron TRC20, Ethereum, Base, BSC, Polygon, Arbitrum and Solana, and validate crypto addresses. Free preview, no key needed.
-- **Tags:** payments, crypto, usdt, usdc, stablecoin, tron, solana, base, finance, verification
+## 2. Glama (submitted, pending review)
+Repo readiness:
+- **`glama.json`:** claims the listing for `Verticle51`.
+- **`Dockerfile`:** `node:22-alpine`, starts the stdio server with no key, in free-preview mode.
 
-## 3. Glama (glama.ai/mcp/servers → Add server → paste the GitHub URL)
-`glama.json` in the repo claims it for GitHub user `Verticle51`.
-- **Description:** MCP server that checks whether a USDT or USDC payment arrived (Tron TRC20, Ethereum, Base, BSC, Polygon, Arbitrum, Solana) and validates crypto addresses (checksum, wrong-network, memo, OFAC). Read-only, zero dependencies, works without an API key via a free preview.
-- After it's listed, copy the **badge** Glama shows into README.md. awesome-mcp-servers requires it.
+If Glama emails asking for a Dockerfile, reply that it's in the repo root.
 
-## 4. mcp.so (mcp.so → Submit)
-Use the free submission. Skip any paid "featured" option.
-- **Name:** Stablecoin Payment Check
-- **URL:** https://github.com/Verticle51/stablecoin-paycheck-mcp
-- **Description:** Verify USDT/USDC stablecoin payments on 7 chains (Tron TRC20, Ethereum, Base, BSC, Polygon, Arbitrum, Solana) and validate crypto addresses before sending. One tool call returns paid / pending / partial / overpaid with tx hash, confirmations and explorer link. Replay-safe order references. `npx -y stablecoin-paycheck-mcp`. No key needed to try.
-- **Category:** Finance
+**Description used:**
+```
+Confirm a customer paid for an order: checks USDT/USDC payments on Tron TRC20, Ethereum, Base, BSC, Polygon, Arbitrum and Solana (paid/pending/partial, tx, confirmations, replay-safe order refs) and validates recipient addresses (checksum, wrong-network, memo, OFAC). Read-only. Free preview, no key needed.
+```
 
-## 5. awesome-mcp-servers (github.com/punkpeye/awesome-mcp-servers)
-**Section:** 💰 Finance & Fintech. Insert in alphabetical order (by `Verticle51`).
+**After approval, add the badge:**
+1. On your Glama server page, copy the badge Markdown (under "Badge" or "Share").
+2. Open github.com/Verticle51/stablecoin-paycheck-mcp/blob/main/README.md and click ✏️.
+3. Paste the badge on the line after the PyPI badge.
+4. Click **Commit changes**.
+
+## 3. awesome-mcp-servers (after the Glama badge is in the README)
+1. Open github.com/punkpeye/awesome-mcp-servers/blob/main/README.md and click ✏️. GitHub forks it for you.
+2. Press Cmd+F, search **Finance & Fintech**, and add this line in alphabetical order:
 ```markdown
-- [Verticle51/stablecoin-paycheck-mcp](https://github.com/Verticle51/stablecoin-paycheck-mcp) 📇 ☁️ - Verify USDT/USDC payments on Tron TRC20, Ethereum, Base, BSC, Polygon, Arbitrum and Solana (paid/pending/partial, tx hash, confirmations, replay-safe order refs) and validate crypto addresses (checksum, wrong-network, memo, OFAC). Free preview, no key needed.
+- [Verticle51/stablecoin-paycheck-mcp](https://github.com/Verticle51/stablecoin-paycheck-mcp) 📇 ☁️ - Confirm a customer paid for an order: verifies USDT/USDC payments on Tron TRC20, Ethereum, Base, BSC, Polygon, Arbitrum and Solana (paid/pending/partial, tx, confirmations, replay-safe order refs) and validates recipient addresses (checksum, wrong-network, memo, OFAC). Free preview, no key needed.
 ```
-**PR title:** `Add Stablecoin Payment Check MCP server`
-**PR body:**
+3. Click **Commit changes → Propose changes → Create pull request**.
+   - **Title:** `Add Stablecoin Payment Check MCP server`
+   - **Body:**
 ```
-Adds Stablecoin Payment Check (Finance & Fintech): an MCP server + zero-dependency SDK that verifies USDT/USDC payments on 7 chains and validates crypto addresses.
+Adds Stablecoin Payment Check (Finance & Fintech): an MCP server + zero-dependency SDK for payment and order confirmation. It verifies whether a customer's USDT/USDC payment arrived (7 chains) and validates recipient addresses before sending.
 
 - Repo: https://github.com/Verticle51/stablecoin-paycheck-mcp (MIT, TypeScript)
 - npm: https://www.npmjs.com/package/stablecoin-paycheck-mcp
-- Glama listing (badge in README): <PASTE GLAMA URL>
+- Glama: <PASTE YOUR GLAMA URL> (badge in README)
 ```
 
-## 6. x402 ecosystem
-The official x402 repo (now `x402-foundation/x402`) no longer accepts ecosystem PRs. Its CONTRIBUTING sends project showcases to the x402 Slack (slack.x402.org). Two zero-cost routes:
+## 4. x402 Slack, #showcase (slack.x402.org)
+```
+Built a pay-per-call x402 API for payment & order confirmation: Stablecoin Payment Check.
 
-**a) Community directory, `x402eco/website`.** Add a file at `data/ecosystem/services-endpoints/stablecoin-payment-check.json`:
-```json
-{
-  "name": "Stablecoin Payment Check",
-  "description": "Pay-per-call API that verifies USDT/USDC payments on Tron, Ethereum, Base, BSC, Polygon, Arbitrum and Solana and validates crypto addresses. $0.003 per verify, $0.001 per address check, USDC on Base.",
-  "url": "https://paycheck-api-2rrb.onrender.com",
-  "category": "services-endpoints",
-  "logo": "/logos/stablecoin-payment-check.svg"
-}
-```
-Copy `docs/logo.svg` to `public/logos/stablecoin-payment-check.svg`.
-- **Commit message:** `feat(ecosystem): add Stablecoin Payment Check`
-- **PR body:**
-```
-Adds Stablecoin Payment Check to Services/Endpoints.
+One GET tells an app, store or agent whether a customer actually paid for an order: paid / pending / confirming / partial / overpaid, with tx hash, sender, confirmations and explorer link. Pass your order id as `reference` and one on-chain transfer can never pay two orders. A second endpoint validates recipient addresses before you send (checksum, wrong-network, memo, OFAC).
 
-- Live x402 endpoints (Base mainnet, CDP facilitator): GET /v1/payment/verify ($0.003), GET /v1/address/check ($0.001)
-- Discovery manifest: https://paycheck-api-2rrb.onrender.com/.well-known/x402
-- OpenAPI: https://paycheck-api-2rrb.onrender.com/openapi.json
-- Free preview (no payment): POST https://paycheck-api-2rrb.onrender.com/preview
-Only static files added (JSON + logo).
-```
+Rails: USDT/USDC on Tron, Ethereum, Base, BSC, Polygon, Arbitrum, Solana.
+• $0.003 per payment check, $0.001 per address check, USDC on Base via the CDP facilitator
+• Manifest: https://paycheck-api-2rrb.onrender.com/.well-known/x402
+• MCP: npx -y stablecoin-paycheck-mcp (free preview without a key)
+• Read-only, never touches funds
 
-**b) x402 Slack, #showcase (or the closest channel):**
+Feedback welcome, especially edge cases with exchange batch withdrawals and Solana token accounts.
 ```
-Built a pay-per-call x402 API: Stablecoin Payment Check. One GET tells an agent/merchant whether a USDT/USDC payment arrived on Tron, Ethereum, Base, BSC, Polygon, Arbitrum or Solana (paid/pending/partial + tx + confirmations, replay-safe order refs), plus crypto address validation with wrong-network + OFAC flags. $0.003/verify in USDC on Base via the CDP facilitator, Bazaar discovery enabled.
-Manifest: https://paycheck-api-2rrb.onrender.com/.well-known/x402 · MCP: npx -y stablecoin-paycheck-mcp · feedback welcome
-```
-
-**CDP Bazaar (automatic).** The API already declares the Bazaar discovery extension on both routes. Coinbase's facilitator indexes it after the first settled x402 payment, so nothing to submit.
-
-## 7. public-apis (github.com/public-apis/public-apis)
-**Section:** Cryptocurrency, in alphabetical order. They require a free tier; `/preview` and `/v1/chains` qualify. The API sends no CORS headers, so CORS is `No`.
-```markdown
-| [Stablecoin Payment Check](https://paycheck-api-2rrb.onrender.com/docs) | Verify USDT/USDC payments on 7 chains and validate crypto addresses | `apiKey` | Yes | No |
-```
-**PR title:** `Add Stablecoin Payment Check API`
-**PR body:**
-```
-Adds Stablecoin Payment Check to Cryptocurrency.
-Free tier: POST /preview (no key, a few real calls per IP per day) and GET /v1/chains. Paid volume uses an API key.
-Docs: https://paycheck-api-2rrb.onrender.com/docs
-```
-Expect a slow or no merge: that repo has thousands of open PRs. It costs nothing to try.
+**Coinbase Bazaar:** there's nothing to submit. The 402 responses already carry valid discovery metadata (a test in paycheck-api guards it). The listing appears after the first *settled* x402 payment through the CDP facilitator, followed by Coinbase's screening.
 
 ---
 
-## 8. Show HN
-**Title** (under 80 characters):
+## 5. Show HN
+**Title** (80 characters, the HN maximum):
 ```
-Show HN: One API call to check if a USDT/USDC payment arrived (7 chains)
+Show HN: An API that tells your app if a customer paid for an order in USDT/USDC
 ```
 **URL:** `https://paycheck-api-2rrb.onrender.com`
+
 **Text:**
 ```
-I kept seeing the same question from people selling things for USDT: "how do I know the customer actually paid?" The usual answers are run your own node, juggle three block-explorer APIs, or use a payment processor that takes custody and a percentage.
+More small shops, SaaS tools, Telegram bots and freelancers now take payment in stablecoins (USDT/USDC), usually by showing a wallet address on an invoice. The hard part comes next: knowing, reliably and automatically, that this customer paid this order, so you can ship, unlock the download or activate the account. Most people end up refreshing a block explorer, writing scraping code for three different explorer APIs, or handing custody and a percentage to a payment processor.
 
-So I built a stateless check: GET /v1/payment/verify?chain=tron&to=<your wallet>&amount=29.99&reference=order-1042 returns paid / pending / confirming / partial / overpaid with the tx hash, sender, confirmations and an explorer link. It covers Tron (TRC20), Ethereum, Base, BSC, Polygon, Arbitrum and Solana, USDT and USDC.
+I built a small API that does just the confirmation step:
 
-Details that took the most work:
-- Replay guard: pass your order id as `reference` and one on-chain transfer can only ever satisfy one order.
-- Polling-friendly: identical queries within a few seconds share one upstream lookup, so a checkout page polling every 2 s doesn't hammer RPCs.
-- Per-chain finality defaults (19 blocks on Tron, 1 on Base, etc.).
-- A companion /v1/address/check catches a 0x address pasted into a TRC20 field, missing memos, bad checksums and OFAC-listed wallets.
+  GET /v1/payment/verify?chain=tron&to=<your wallet>&amount=29.99&reference=order-1042
 
-It's read-only and never touches funds. You can try it free in the browser (live tester on the page) or via `npx -y stablecoin-paycheck-mcp` as an MCP server for Claude/Cursor, `pip install stablecoin-paycheck`, or an n8n template. Paid usage is prepaid packs or pay-per-call over x402 (USDC on Base), so AI agents can use it without an account.
+It answers paid / pending / confirming / partial / overpaid / failed / already_claimed, with the transaction, sender, confirmations and an explorer link. Your checkout page polls it, and your backend fulfils the order when it flips to paid.
 
-I'd love feedback on edge cases: exchanges that batch withdrawals, Solana token accounts, anything that broke for you.
+Things that turned out to matter:
+- Exactly-once matching: pass your order id as `reference` and one transfer can never be counted for two orders. Partial and overpaid payments are reported as such, not silently accepted.
+- Confirmation rules per chain (19 blocks on Tron, 3 on Ethereum, 1 on Base…) so "paid" means final enough to ship, overridable per call.
+- Built for polling: identical requests within a few seconds share one lookup, with automatic fallback across RPC providers, so a checkout page polling every few seconds doesn't hit rate limits.
+- Recipient checks: /v1/address/check catches the classic mistakes before you send a payout: an Ethereum-style 0x address entered for a Tron (TRC20) transfer, a missing memo on XRP/TON, a bad checksum, or a wallet on the OFAC sanctions list.
+
+Rails underneath: USDT and USDC on Tron, Ethereum, Base, BSC, Polygon, Arbitrum and Solana. It's read-only and never holds funds (and it doesn't do cards or bank transfers).
+
+Try it free in the browser, no signup. For code: npm i stablecoin-paycheck-mcp (JS/TS SDK + MCP server for Claude/Cursor) or pip install stablecoin-paycheck, both zero dependencies. Production use: prepaid packs by card ($15 for 5,000 checks), RapidAPI, or pay-per-call over x402 (USDC on Base) so AI agents can pay without an account.
+
+I'd love to hear where it breaks: exchange withdrawals that batch many payouts into one transaction, Solana token accounts, or a confirmation rule you'd set differently.
 ```
 
-## 9. Product Hunt
+## 6. Product Hunt
 - **Name:** Stablecoin Payment Check
-- **Tagline** (60 characters max): `Know instantly if a USDT/USDC payment arrived on any chain` (58)
-- **Description** (260 characters max):
+- **Tagline** (60 characters, the maximum):
 ```
-One API call (or MCP tool) tells you if a USDT/USDC payment reached your wallet on Tron, Ethereum, Base, BSC, Polygon, Arbitrum or Solana, with tx, confirmations and replay-safe order refs. Plus address validation. Free preview; no custody.
+Confirm a customer paid for an order in USDT/USDC, instantly
 ```
-- **Topics:** Payments, Crypto, Developer Tools, API, Artificial Intelligence
+- **Description** (under 260 characters):
+```
+Payment and order confirmation for apps, stores, bots and AI agents that accept stablecoins. One call says paid / pending / partial with the transaction and confirmations; another checks payout addresses. 7 chains. Free preview, never holds funds.
+```
+- **Topics:** Payments, Developer Tools, E-Commerce, API, Artificial Intelligence
 - **Links:**
   - https://paycheck-api-2rrb.onrender.com
   - https://github.com/Verticle51/stablecoin-paycheck-mcp
 - **Maker comment:**
 ```
-Hey PH! I built this because accepting stablecoins is easy and confirming them is not. Every small shop, Telegram bot and AI agent ends up writing the same fragile explorer-scraping code.
+Hey Product Hunt! 👋
 
-Stablecoin Payment Check is one stateless call: send the chain, your address and the amount, and get back paid / pending / partial with the transaction details. Pass your order id and the same transfer can never be counted twice.
+Taking payment in stablecoins is easy: put a wallet address on the invoice. Knowing the customer actually paid, and that it's safe to ship, is the part every shop, SaaS app and bot ends up hacking together.
 
-Try it free on the site, no sign-up. Developers: npm, PyPI and an MCP server for Claude/Cursor. No-code: an n8n template. Agents: pay per call in USDC via x402.
+Stablecoin Payment Check does just that step. Send the order's amount, your receiving address and the chain, and get back paid / pending / confirming / partial / overpaid with the transaction details. Pass your order id and the same payment can never be counted twice. A second check validates a recipient's address before you send a payout (wrong network, missing memo, bad checksum, sanctioned wallet).
+
+• Works with USDT and USDC on Tron, Ethereum, Base, BSC, Polygon, Arbitrum and Solana
+• Try it free on the site, no signup
+• Developers: npm (stablecoin-paycheck-mcp), PyPI (stablecoin-paycheck), REST + OpenAPI
+• AI assistants: MCP server for Claude, Cursor and Windsurf
+• Pricing: packs from $15 for 5,000 checks, RapidAPI plans, or $0.003 per check in USDC via x402
+
+It's read-only and never holds funds. Which chain or checkout tool should it plug into next?
 ```
-- **Gallery:** (1) screenshot of the live tester showing a "paid" result, (2) the curl example plus JSON response, (3) Claude Desktop calling `verify_stablecoin_payment`, (4) the n8n workflow canvas.
-
-## 10. n8n Community Templates
-- **Title:** `Verify USDT/USDC Crypto Payments (TRC20, Base, Solana) and Route Paid vs Pending`
-- **Description:**
-```
-Accept stablecoin payments without a payment processor. This workflow receives an order on a webhook, checks the blockchain for a matching USDT or USDC payment on Tron (TRC20), Ethereum, Base, BSC, Polygon, Arbitrum or Solana, and routes it: paid -> fulfil the order, pending -> retry or notify.
-
-How it works
-1. Webhook Trigger receives {chain, to, amount, reference}.
-2. Verify Stablecoin Payment calls the Stablecoin Payment Check API (read-only, never touches funds).
-3. IF Paid / Pending sends paid and overpaid orders down the true branch, everything else down false.
-
-Set up
-- Get an API key (instant, from $15 for 5,000 checks): https://paycheck-api-2rrb.onrender.com/#pricing
-- Create a Header Auth credential: Name `Authorization`, Value `Bearer sk_live_...`
-- Activate and POST your orders to the webhook.
-
-The `reference` field (your order id) guarantees one on-chain transfer can never pay two orders.
-Ideas: mark Shopify/WooCommerce orders paid, unlock digital downloads, Telegram/Discord bot payments, invoice reconciliation.
-```
-- **Categories:** Finance, Crypto / Web3, Sales
+- **Gallery:**
+  1. The live tester showing an order flipping to "paid".
+  2. A checkout or invoice mock-up with a "Payment received ✓" state.
+  3. The curl request plus the JSON response.
+  4. Claude Desktop answering "did order 1042 get paid?" with `verify_stablecoin_payment`.
