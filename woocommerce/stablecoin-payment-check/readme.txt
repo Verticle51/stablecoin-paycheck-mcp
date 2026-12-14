@@ -8,7 +8,7 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Accept USDT and USDC straight to your own wallet. Orders are marked paid automatically once the payment is confirmed on-chain. No custody, no middleman.
+Accept USDT and USDC straight to your wallet. Orders are marked paid automatically once the payment is confirmed on-chain.
 
 == Description ==
 
