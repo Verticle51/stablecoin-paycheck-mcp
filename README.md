@@ -7,6 +7,8 @@
 
 [![Verticle51/stablecoin-paycheck-mcp MCP server](https://glama.ai/mcp/servers/Verticle51/stablecoin-paycheck-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Verticle51/stablecoin-paycheck-mcp)
 
+[![Stablecoin Payment Check MCP server](https://mcprush.com/badge/stablecoin-payment-check-mcp/card.svg)](https://mcprush.com/to/stablecoin-payment-check-mcp?ref=badge)
+
 **Payment and order confirmation for apps, stores, bots and AI agents that accept stablecoins.**
 
 You sent a customer an invoice or a checkout page. Did they pay? One call answers that: **paid, pending, confirming, partial or overpaid**, with the transaction, the sender, the confirmations and an explorer link. A second call **checks a recipient's address** before you send money, so funds don't go to a wrong-network, memo-less or sanctioned wallet.
