@@ -13,14 +13,14 @@ class WP_Error { public $c,$m,$d; function __construct($c,$m='',$d=null){$this->
 function wp_remote_get($url,$args){$GLOBALS['__http'][]=['GET',$url,$args]; return $GLOBALS['__http_reply'];}
 function wp_remote_post($url,$args){$GLOBALS['__http'][]=['POST',$url,$args]; return $GLOBALS['__http_reply'];}
 function wp_remote_retrieve_response_code($r){return $r['code'];} function wp_remote_retrieve_body($r){return $r['body'];}
-define('SPC_VERSION','1.0.0'); define('SPC_GATEWAY_ID','stablecoin_paycheck');
+define('V51SC_VERSION','1.0.0'); define('V51SC_GATEWAY_ID','v51sc_stablecoin');
 class FakeOrder {
   public $id,$meta=[],$status='on-hold',$notes=[],$paid_tx=null,$total;
   function __construct($id,$total=29.99){$this->id=$id;$this->total=$total;$GLOBALS['__orders'][$id]=$this;}
   function get_id(){return $this->id;} function get_meta($k){return $this->meta[$k]??'';} function update_meta_data($k,$v){$this->meta[$k]=$v;}
   function save(){} function is_paid(){return in_array($this->status,['processing','completed'],true);} function has_status($s){return in_array($this->status,(array)$s,true);}
   function add_order_note($n){$this->notes[]=$n;} function update_status($s,$n=''){$this->status=$s; if($n)$this->notes[]=$n;}
-  function payment_complete($tx){$this->paid_tx=$tx;$this->status='processing';} function get_payment_method(){return SPC_GATEWAY_ID;} function get_total(){return $this->total;}
+  function payment_complete($tx){$this->paid_tx=$tx;$this->status='processing';} function get_payment_method(){return V51SC_GATEWAY_ID;} function get_total(){return $this->total;}
 }
 function wc_get_orders($q){ // supports the queries the plugin makes
   $out=[]; foreach($GLOBALS['__orders'] as $o){
@@ -32,11 +32,11 @@ function wc_get_orders($q){ // supports the queries the plugin makes
   return array_slice($out,0,$q['limit']??10);
 }
 class FakeGateway { public $opts=['api_key'=>'sk_live_test']; function get_option($k,$d=null){return $this->opts[$k]??$d;} }
-class FakePG { function payment_gateways(){return [SPC_GATEWAY_ID=>$GLOBALS['__gw']];} }
+class FakePG { function payment_gateways(){return [V51SC_GATEWAY_ID=>$GLOBALS['__gw']];} }
 class FakeWC { function payment_gateways(){return new FakePG();} }
 function WC(){return new FakeWC();}
 $GLOBALS['__gw']=new FakeGateway();
-$base = '' . __DIR__ . '/../stablecoin-payment-check/includes/';
-require $base.'class-spc-networks.php'; require $base.'class-spc-api.php'; require $base.'class-spc-checker.php';
+$base = '' . __DIR__ . '/../verticle51-stablecoin-checkout/includes/';
+require $base.'class-v51sc-networks.php'; require $base.'class-v51sc-api.php'; require $base.'class-v51sc-checker.php';
 function reply($code,$arr){ $GLOBALS['__http_reply']=['code'=>$code,'body'=>json_encode($arr)]; }
-function order_for($id,$amount,$extra=[]){ $o=new FakeOrder($id); $o->meta=array_merge(['_spc_network'=>'tron','_spc_token'=>'USDT','_spc_wallet'=>'TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE','_spc_amount'=>$amount,'_spc_since'=>time()-300,'_spc_expires'=>time()+3600],$extra); return $o; }
+function order_for($id,$amount,$extra=[]){ $o=new FakeOrder($id); $o->meta=array_merge(['_v51sc_network'=>'tron','_v51sc_token'=>'USDT','_v51sc_wallet'=>'TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE','_v51sc_amount'=>$amount,'_v51sc_since'=>time()-300,'_v51sc_expires'=>time()+3600],$extra); return $o; }

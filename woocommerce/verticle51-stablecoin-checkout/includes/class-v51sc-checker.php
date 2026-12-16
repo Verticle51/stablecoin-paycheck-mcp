@@ -2,19 +2,19 @@
 /**
  * Payment confirmation: REST status endpoint (thank-you page) and background sweep (WP-Cron).
  *
- * @package StablecoinPaymentCheck
+ * @package Verticle51StablecoinCheckout
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Checks open orders against the Stablecoin Payment Check API.
+ * Checks open orders against the Verticle51 PayCheck API.
  *
  * Matching rule: only an EXACT amount match (the order's unique 6-decimal amount) completes an order,
  * and a transaction can complete at most one order. Anything else is reported to the merchant as an
  * order note and never auto-accepted.
  */
-class SPC_Checker {
+class V51SC_Checker {
 
 	const THROTTLE_SECONDS = 15;
 	const LATE_WINDOW      = DAY_IN_SECONDS;
@@ -24,7 +24,7 @@ class SPC_Checker {
 	 */
 	public static function register_routes() {
 		register_rest_route(
-			'spc/v1',
+			'v51sc/v1',
 			'/status',
 			array(
 				'methods'             => 'GET',
@@ -45,15 +45,15 @@ class SPC_Checker {
 	}
 
 	/**
-	 * GET /wp-json/spc/v1/status?order_id=..&key=wc_order_...
+	 * GET /wp-json/v51sc/v1/status?order_id=..&key=wc_order_...
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function rest_status( $request ) {
 		$order = wc_get_order( (int) $request['order_id'] );
-		if ( ! $order || ! hash_equals( $order->get_order_key(), (string) $request['key'] ) || $order->get_payment_method() !== SPC_GATEWAY_ID ) {
-			return new WP_Error( 'spc_not_found', 'Order not found', array( 'status' => 404 ) );
+		if ( ! $order || ! hash_equals( $order->get_order_key(), (string) $request['key'] ) || $order->get_payment_method() !== V51SC_GATEWAY_ID ) {
+			return new WP_Error( 'v51sc_not_found', 'Order not found', array( 'status' => 404 ) );
 		}
 		$state = self::check( $order );
 		return rest_ensure_response(
@@ -75,17 +75,17 @@ class SPC_Checker {
 	public static function customer_message( $state, $order ) {
 		switch ( $state ) {
 			case 'paid':
-				return __( 'Payment received. Thank you! Your order is confirmed.', 'stablecoin-payment-check' );
+				return __( 'Payment received. Thank you! Your order is confirmed.', 'verticle51-stablecoin-checkout' );
 			case 'confirming':
-				return __( 'Payment detected. Waiting for network confirmations…', 'stablecoin-payment-check' );
+				return __( 'Payment detected. Waiting for network confirmations…', 'verticle51-stablecoin-checkout' );
 			case 'mismatch':
-				return __( 'We see a payment, but not for the exact amount. The store has been notified and will review it.', 'stablecoin-payment-check' );
+				return __( 'We see a payment, but not for the exact amount. The store has been notified and will review it.', 'verticle51-stablecoin-checkout' );
 			case 'expired':
-				return __( 'This payment window has expired. If you already paid, the store will still be notified automatically.', 'stablecoin-payment-check' );
+				return __( 'This payment window has expired. If you already paid, the store will still be notified automatically.', 'verticle51-stablecoin-checkout' );
 			case 'failed':
-				return __( 'That transaction failed on the network. Please try again.', 'stablecoin-payment-check' );
+				return __( 'That transaction failed on the network. Please try again.', 'verticle51-stablecoin-checkout' );
 			default:
-				return __( 'Waiting for your payment… this page updates automatically.', 'stablecoin-payment-check' );
+				return __( 'Waiting for your payment… this page updates automatically.', 'verticle51-stablecoin-checkout' );
 		}
 	}
 
@@ -100,34 +100,34 @@ class SPC_Checker {
 		if ( $order->is_paid() ) {
 			return 'paid';
 		}
-		$last = (int) $order->get_meta( '_spc_last_check' );
+		$last = (int) $order->get_meta( '_v51sc_last_check' );
 		if ( ! $force && time() - $last < self::THROTTLE_SECONDS ) {
-			return (string) ( $order->get_meta( '_spc_last_state' ) ? $order->get_meta( '_spc_last_state' ) : 'pending' );
+			return (string) ( $order->get_meta( '_v51sc_last_state' ) ? $order->get_meta( '_v51sc_last_state' ) : 'pending' );
 		}
-		$network = (string) $order->get_meta( '_spc_network' );
-		$amount  = (string) $order->get_meta( '_spc_amount' );
-		$wallet  = (string) $order->get_meta( '_spc_wallet' );
+		$network = (string) $order->get_meta( '_v51sc_network' );
+		$amount  = (string) $order->get_meta( '_v51sc_amount' );
+		$wallet  = (string) $order->get_meta( '_v51sc_wallet' );
 		if ( '' === $network || '' === $amount || '' === $wallet ) {
 			return 'error';
 		}
 
 		$gateway = self::gateway();
-		$api     = new SPC_API( $gateway ? $gateway->get_option( 'api_key' ) : '' );
+		$api     = new V51SC_API( $gateway ? $gateway->get_option( 'api_key' ) : '' );
 		$res     = $api->verify_payment(
 			array(
 				'chain'     => $network,
-				'token'     => (string) $order->get_meta( '_spc_token' ),
+				'token'     => (string) $order->get_meta( '_v51sc_token' ),
 				'to'        => $wallet,
 				'amount'    => $amount,
 				'tolerance' => '0',
-				'since'     => (string) $order->get_meta( '_spc_since' ),
+				'since'     => (string) $order->get_meta( '_v51sc_since' ),
 			)
 		);
-		$order->update_meta_data( '_spc_last_check', time() );
+		$order->update_meta_data( '_v51sc_last_check', time() );
 
 		if ( is_wp_error( $res ) ) {
 			update_option(
-				'spc_last_error',
+				'v51sc_last_error',
 				array(
 					'time'    => time(),
 					'message' => $res->get_error_message(),
@@ -139,7 +139,7 @@ class SPC_Checker {
 		}
 
 		$state = self::apply_result( $order, $res );
-		$order->update_meta_data( '_spc_last_state', $state );
+		$order->update_meta_data( '_v51sc_last_state', $state );
 		$order->save();
 		return $state;
 	}
@@ -154,7 +154,7 @@ class SPC_Checker {
 	public static function apply_result( $order, array $res ) {
 		$status   = (string) ( $res['status'] ?? 'pending' );
 		$tx       = isset( $res['tx_hash'] ) ? (string) $res['tx_hash'] : '';
-		$expected = (string) $order->get_meta( '_spc_amount' );
+		$expected = (string) $order->get_meta( '_v51sc_amount' );
 		$received = (string) ( $res['received_amount'] ?? '' );
 		$explorer = (string) ( $res['explorer_url'] ?? '' );
 
@@ -164,27 +164,27 @@ class SPC_Checker {
 				self::note_once( $order, 'dup_' . $tx, sprintf( 'Transaction %s already completed another order; not applied here.', $tx ) );
 				return 'mismatch';
 			}
-			$order->update_meta_data( '_spc_tx', $tx );
+			$order->update_meta_data( '_v51sc_tx', $tx );
 			$was_cancelled = $order->has_status( 'cancelled' );
 			$order->payment_complete( $tx );
 			$order->add_order_note(
 				sprintf(
 					/* translators: 1: amount, 2: token, 3: tx link */
-					__( 'Stablecoin payment confirmed: %1$s %2$s. Transaction: %3$s', 'stablecoin-payment-check' ),
+					__( 'Stablecoin payment confirmed: %1$s %2$s. Transaction: %3$s', 'verticle51-stablecoin-checkout' ),
 					$received,
-					(string) $order->get_meta( '_spc_token' ),
+					(string) $order->get_meta( '_v51sc_token' ),
 					$explorer ? $explorer : $tx
 				)
 			);
 			if ( $was_cancelled ) {
-				$order->add_order_note( __( 'Payment arrived after the payment window; the order was restored. Please check stock.', 'stablecoin-payment-check' ) );
+				$order->add_order_note( __( 'Payment arrived after the payment window; the order was restored. Please check stock.', 'verticle51-stablecoin-checkout' ) );
 			}
 			return 'paid';
 		}
 		if ( 'confirming' === $status && self::same_amount( (string) ( $res['received_amount'] ?? $expected ), $expected ) ) {
 			if ( '' !== $tx ) {
 				/* translators: 1: tx hash, 2: confirmations, 3: required confirmations */
-				self::note_once( $order, 'conf_' . $tx, sprintf( __( 'Payment detected (%1$s), waiting for confirmations (%2$s/%3$s).', 'stablecoin-payment-check' ), $tx, (string) ( $res['confirmations'] ?? '?' ), (string) ( $res['required_confirmations'] ?? '?' ) ) );
+				self::note_once( $order, 'conf_' . $tx, sprintf( __( 'Payment detected (%1$s), waiting for confirmations (%2$s/%3$s).', 'verticle51-stablecoin-checkout' ), $tx, (string) ( $res['confirmations'] ?? '?' ), (string) ( $res['required_confirmations'] ?? '?' ) ) );
 			}
 			return 'confirming';
 		}
@@ -197,17 +197,17 @@ class SPC_Checker {
 				'mm_' . $status . '_' . $received . '_' . $tx,
 				sprintf(
 					/* translators: 1: received amount, 2: expected amount, 3: tx */
-					__( 'A transfer that does not exactly match this order was seen (received %1$s, expected %2$s, tx %3$s). It was NOT applied automatically, because it may belong to another order. Check your wallet and mark the order paid manually if it is this customer\'s payment.', 'stablecoin-payment-check' ),
+					__( 'A transfer that does not exactly match this order was seen (received %1$s, expected %2$s, tx %3$s). It was NOT applied automatically, because it may belong to another order. Check your wallet and mark the order paid manually if it is this customer\'s payment.', 'verticle51-stablecoin-checkout' ),
 					$received,
 					$expected,
 					$tx ? $tx : 'n/a'
 				)
 			);
 		}
-		$expires = (int) $order->get_meta( '_spc_expires' );
+		$expires = (int) $order->get_meta( '_v51sc_expires' );
 		if ( $expires && time() > $expires && $order->has_status( 'on-hold' ) ) {
-			$order->update_meta_data( '_spc_expired', time() );
-			$order->update_status( 'cancelled', __( 'No matching stablecoin payment within the payment window.', 'stablecoin-payment-check' ) );
+			$order->update_meta_data( '_v51sc_expired', time() );
+			$order->update_status( 'cancelled', __( 'No matching stablecoin payment within the payment window.', 'verticle51-stablecoin-checkout' ) );
 			return 'expired';
 		}
 		if ( $order->has_status( 'cancelled' ) ) {
@@ -223,7 +223,7 @@ class SPC_Checker {
 		$open = wc_get_orders(
 			array(
 				'limit'          => 50,
-				'payment_method' => SPC_GATEWAY_ID,
+				'payment_method' => V51SC_GATEWAY_ID,
 				'status'         => array( 'on-hold' ),
 				'orderby'        => 'date',
 				'order'          => 'ASC',
@@ -232,10 +232,10 @@ class SPC_Checker {
 		$late = wc_get_orders(
 			array(
 				'limit'          => 25,
-				'payment_method' => SPC_GATEWAY_ID,
+				'payment_method' => V51SC_GATEWAY_ID,
 				'status'         => array( 'cancelled' ),
 				'date_created'   => '>' . ( time() - self::LATE_WINDOW ),
-				'meta_key'       => '_spc_expired', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_key'       => '_v51sc_expired', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_compare'   => 'EXISTS',
 			)
 		);
@@ -288,7 +288,7 @@ class SPC_Checker {
 			array(
 				'limit'      => 2,
 				'return'     => 'ids',
-				'meta_key'   => '_spc_tx', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_key'   => '_v51sc_tx', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_value' => $tx, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 			)
 		);
@@ -303,23 +303,23 @@ class SPC_Checker {
 	 * @param string   $note  Note.
 	 */
 	private static function note_once( $order, $key, $note ) {
-		$seen = (array) $order->get_meta( '_spc_notes' );
+		$seen = (array) $order->get_meta( '_v51sc_notes' );
 		$hash = md5( $key );
 		if ( in_array( $hash, $seen, true ) ) {
 			return;
 		}
 		$seen[] = $hash;
-		$order->update_meta_data( '_spc_notes', array_slice( $seen, -50 ) );
+		$order->update_meta_data( '_v51sc_notes', array_slice( $seen, -50 ) );
 		$order->add_order_note( $note );
 	}
 
 	/**
 	 * Gateway instance.
 	 *
-	 * @return SPC_Gateway|null
+	 * @return V51SC_Gateway|null
 	 */
 	private static function gateway() {
 		$gateways = WC()->payment_gateways() ? WC()->payment_gateways()->payment_gateways() : array();
-		return isset( $gateways[ SPC_GATEWAY_ID ] ) ? $gateways[ SPC_GATEWAY_ID ] : null;
+		return isset( $gateways[ V51SC_GATEWAY_ID ] ) ? $gateways[ V51SC_GATEWAY_ID ] : null;
 	}
 }

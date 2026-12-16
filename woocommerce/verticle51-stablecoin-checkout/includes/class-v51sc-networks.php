@@ -2,15 +2,15 @@
 /**
  * Supported networks and tokens.
  *
- * @package StablecoinPaymentCheck
+ * @package Verticle51StablecoinCheckout
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Static network catalogue (mirrors the Stablecoin Payment Check API).
+ * Static network catalogue (mirrors the Verticle51 PayCheck API).
  */
-class SPC_Networks {
+class V51SC_Networks {
 
 	/**
 	 * Network id => label, address network hint, tokens, explorer.
@@ -103,6 +103,6 @@ class SPC_Networks {
 	public static function option_label( $network, $token ) {
 		$all = self::all();
 		/* translators: 1: token symbol (USDT/USDC), 2: network name */
-		return sprintf( __( '%1$s on %2$s', 'stablecoin-payment-check' ), $token, $all[ $network ]['label'] );
+		return sprintf( __( '%1$s on %2$s', 'verticle51-stablecoin-checkout' ), $token, $all[ $network ]['label'] );
 	}
 }

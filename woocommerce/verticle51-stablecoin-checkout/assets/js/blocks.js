@@ -1,4 +1,4 @@
-/* Stablecoin Payment Check: block checkout integration (no build step, uses WordPress globals). */
+/* Verticle51 Stablecoin Checkout: block checkout integration (no build step, uses WordPress globals). */
 ( function () {
 	'use strict';
 	var registry = window.wc && window.wc.wcBlocksRegistry;
@@ -12,7 +12,7 @@
 	var useEffect = element.useEffect;
 	var decode = ( window.wp.htmlEntities && window.wp.htmlEntities.decodeEntities ) || function ( s ) { return s; };
 
-	var data = settingsApi.getSetting( 'stablecoin_paycheck_data', {} );
+	var data = settingsApi.getSetting( 'v51sc_stablecoin_data', {} );
 	var options = data.options || [];
 	var title = decode( data.title || 'Pay with USDT or USDC' );
 
@@ -29,23 +29,23 @@
 				if ( ! value ) {
 					return { type: responseTypes.ERROR, message: 'Please choose which stablecoin and network you will pay with.' };
 				}
-				return { type: responseTypes.SUCCESS, meta: { paymentMethodData: { spc_payment_option: value } } };
+				return { type: responseTypes.SUCCESS, meta: { paymentMethodData: { v51sc_payment_option: value } } };
 			} );
 		}, [ onPaymentSetup, value, responseTypes ] );
 
 		return el(
 			'div',
-			{ className: 'spc-blocks' },
+			{ className: 'v51sc-blocks' },
 			data.description ? el( 'p', null, decode( data.description ) ) : null,
 			el(
 				'label',
-				{ htmlFor: 'spc-blocks-select', style: { display: 'block', marginBottom: '4px' } },
+				{ htmlFor: 'v51sc-blocks-select', style: { display: 'block', marginBottom: '4px' } },
 				decode( data.selectLabel || 'Pay with' )
 			),
 			el(
 				'select',
 				{
-					id: 'spc-blocks-select',
+					id: 'v51sc-blocks-select',
 					value: value,
 					onChange: function ( e ) { setValue( e.target.value ); },
 					style: { width: '100%', padding: '8px' },
@@ -62,7 +62,7 @@
 	}
 
 	registry.registerPaymentMethod( {
-		name: 'stablecoin_paycheck',
+		name: 'v51sc_stablecoin',
 		label: el( Label ),
 		content: el( Content ),
 		edit: el( Content ),

@@ -1,4 +1,4 @@
-=== Stablecoin Payment Check – USDT & USDC Crypto Payments for WooCommerce ===
+=== Verticle51 Stablecoin Checkout for USDT, USDC and WooCommerce ===
 Contributors: verticle51
 Tags: crypto, usdt, usdc, cryptocurrency, payment gateway
 Requires at least: 6.5
@@ -44,19 +44,19 @@ Your store currency must be USD (USDT and USDC are US-dollar stablecoins).
 
 1. The customer picks, for example, "USDT on Tron (TRC20)" at checkout.
 2. The order-received page shows the exact amount, your address and copy buttons, and updates live.
-3. The plugin checks the blockchain through the Stablecoin Payment Check service (see External services below). When the exact amount arrives with enough confirmations, the order is marked paid.
+3. The plugin checks the blockchain through the Verticle51 PayCheck API (see External services below). When the exact amount arrives with enough confirmations, the order is marked paid.
 4. A background check every 5 minutes keeps confirming orders even if the customer closed the page.
 
 = Pricing =
 
-The plugin is free. Payment checks run on the Stablecoin Payment Check API:
+The plugin is free. Payment checks run on the Verticle51 PayCheck API:
 
 * **Trial mode (no key):** a few free checks per day, for testing.
 * **Live stores:** prepaid packs from $15 for 5,000 checks, bought by card at [paycheck-api-2rrb.onrender.com](https://paycheck-api-2rrb.onrender.com/#pricing). A typical order uses about 5–30 checks while the customer pays, so confirming an order costs roughly 2–9 cents. No monthly fee and no percentage of your sales.
 
 == External services ==
 
-This plugin relies on the **Stablecoin Payment Check API** (https://paycheck-api-2rrb.onrender.com), operated by the plugin author, to read public blockchain data. Without it the plugin cannot confirm payments.
+This plugin relies on the **Verticle51 PayCheck API** (https://paycheck-api-2rrb.onrender.com), operated by the plugin author, to read public blockchain data. Without it the plugin cannot confirm payments.
 
 What is sent and when:
 
@@ -73,7 +73,7 @@ The service only reads public blockchain data; it never holds, moves or has acce
 == Installation ==
 
 1. Install and activate the plugin (WooCommerce must be active).
-2. Go to **WooCommerce → Settings → Payments → Stablecoin Payment Check (USDT / USDC)**.
+2. Go to **WooCommerce → Settings → Payments → Verticle51 Stablecoin Checkout (USDT / USDC)**.
 3. Paste your wallet address for each network you want to accept (leave the rest empty).
 4. Optional: paste your API key (sk_live_...) for live use. Without it the plugin runs in trial mode.
 5. Tick **Enable** and save. Place a small test order to see it working.

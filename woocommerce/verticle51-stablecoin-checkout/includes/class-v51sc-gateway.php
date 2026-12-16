@@ -2,26 +2,26 @@
 /**
  * WooCommerce payment gateway.
  *
- * @package StablecoinPaymentCheck
+ * @package Verticle51StablecoinCheckout
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * USDT/USDC gateway: the customer pays a unique amount to the merchant's own wallet; the order
- * completes automatically once the Stablecoin Payment Check API confirms an exact on-chain match.
+ * completes automatically once the Verticle51 PayCheck API confirms an exact on-chain match.
  */
-class SPC_Gateway extends WC_Payment_Gateway {
+class V51SC_Gateway extends WC_Payment_Gateway {
 
 	/**
 	 * Constructor.
 	 */
 	public function __construct() {
-		$this->id                 = SPC_GATEWAY_ID;
+		$this->id                 = V51SC_GATEWAY_ID;
 		$this->icon               = '';
 		$this->has_fields         = true;
-		$this->method_title       = __( 'Stablecoin Payment Check (USDT / USDC)', 'stablecoin-payment-check' );
-		$this->method_description = __( 'Accept USDT and USDC directly to your own wallet on Tron, Ethereum, Base, BSC, Polygon, Arbitrum or Solana. Each order gets a unique amount; the order is marked paid automatically once that exact payment is confirmed on-chain. Funds never pass through this plugin or any third party.', 'stablecoin-payment-check' );
+		$this->method_title       = __( 'Verticle51 Stablecoin Checkout (USDT / USDC)', 'verticle51-stablecoin-checkout' );
+		$this->method_description = __( 'Accept USDT and USDC directly to your own wallet on Tron, Ethereum, Base, BSC, Polygon, Arbitrum or Solana. Each order gets a unique amount; the order is marked paid automatically once that exact payment is confirmed on-chain. Funds never pass through this plugin or any third party.', 'verticle51-stablecoin-checkout' );
 		$this->supports           = array( 'products' );
 
 		$this->init_form_fields();
@@ -43,33 +43,33 @@ class SPC_Gateway extends WC_Payment_Gateway {
 	public function init_form_fields() {
 		$fields = array(
 			'enabled'        => array(
-				'title'   => __( 'Enable/Disable', 'stablecoin-payment-check' ),
+				'title'   => __( 'Enable/Disable', 'verticle51-stablecoin-checkout' ),
 				'type'    => 'checkbox',
-				'label'   => __( 'Accept USDT / USDC payments', 'stablecoin-payment-check' ),
+				'label'   => __( 'Accept USDT / USDC payments', 'verticle51-stablecoin-checkout' ),
 				'default' => 'no',
 			),
 			'title'          => array(
-				'title'   => __( 'Title', 'stablecoin-payment-check' ),
+				'title'   => __( 'Title', 'verticle51-stablecoin-checkout' ),
 				'type'    => 'text',
-				'default' => __( 'Pay with USDT or USDC', 'stablecoin-payment-check' ),
+				'default' => __( 'Pay with USDT or USDC', 'verticle51-stablecoin-checkout' ),
 			),
 			'description'    => array(
-				'title'   => __( 'Description', 'stablecoin-payment-check' ),
+				'title'   => __( 'Description', 'verticle51-stablecoin-checkout' ),
 				'type'    => 'textarea',
-				'default' => __( 'Pay from any wallet or exchange. Your order is confirmed automatically as soon as the payment arrives.', 'stablecoin-payment-check' ),
+				'default' => __( 'Pay from any wallet or exchange. Your order is confirmed automatically as soon as the payment arrives.', 'verticle51-stablecoin-checkout' ),
 			),
 			'api_key'        => array(
-				'title'       => __( 'API key', 'stablecoin-payment-check' ),
+				'title'       => __( 'API key', 'verticle51-stablecoin-checkout' ),
 				'type'        => 'password',
 				'description' => sprintf(
 					/* translators: %s: pricing URL */
-					__( 'Your Stablecoin Payment Check key (sk_live_...). Get one at %s. Without a key the plugin runs in trial mode on the free preview, which allows only a few checks per day: fine for testing, not for a live store.', 'stablecoin-payment-check' ),
+					__( 'Your Verticle51 Stablecoin Checkout key (sk_live_...). Get one at %s. Without a key the plugin runs in trial mode on the free preview, which allows only a few checks per day: fine for testing, not for a live store.', 'verticle51-stablecoin-checkout' ),
 					'<a href="https://paycheck-api-2rrb.onrender.com/#pricing" target="_blank" rel="noopener noreferrer">paycheck-api-2rrb.onrender.com</a>'
 				),
 				'default'     => '',
 			),
 			'tokens'         => array(
-				'title'   => __( 'Accepted tokens', 'stablecoin-payment-check' ),
+				'title'   => __( 'Accepted tokens', 'verticle51-stablecoin-checkout' ),
 				'type'    => 'multiselect',
 				'class'   => 'wc-enhanced-select',
 				'options' => array(
@@ -79,25 +79,25 @@ class SPC_Gateway extends WC_Payment_Gateway {
 				'default' => array( 'USDT', 'USDC' ),
 			),
 			'wallets_title'  => array(
-				'title'       => __( 'Your receiving wallets', 'stablecoin-payment-check' ),
+				'title'       => __( 'Your receiving wallets', 'verticle51-stablecoin-checkout' ),
 				'type'        => 'title',
-				'description' => __( 'Fill in only the networks you want to accept. Payments go straight to these addresses. Use a wallet you control; avoid exchange deposit addresses that require a memo.', 'stablecoin-payment-check' ),
+				'description' => __( 'Fill in only the networks you want to accept. Payments go straight to these addresses. Use a wallet you control; avoid exchange deposit addresses that require a memo.', 'verticle51-stablecoin-checkout' ),
 			),
 		);
-		foreach ( SPC_Networks::all() as $id => $net ) {
+		foreach ( V51SC_Networks::all() as $id => $net ) {
 			$fields[ 'wallet_' . $id ] = array(
 				/* translators: %s: network name */
-				'title'       => sprintf( __( '%s address', 'stablecoin-payment-check' ), $net['label'] ),
+				'title'       => sprintf( __( '%s address', 'verticle51-stablecoin-checkout' ), $net['label'] ),
 				'type'        => 'text',
 				/* translators: %s: comma-separated token symbols */
-				'description' => sprintf( __( 'Tokens: %s', 'stablecoin-payment-check' ), implode( ', ', $net['tokens'] ) ),
+				'description' => sprintf( __( 'Tokens: %s', 'verticle51-stablecoin-checkout' ), implode( ', ', $net['tokens'] ) ),
 				'default'     => '',
 			);
 		}
 		$fields['expiry_minutes'] = array(
-			'title'             => __( 'Payment window (minutes)', 'stablecoin-payment-check' ),
+			'title'             => __( 'Payment window (minutes)', 'verticle51-stablecoin-checkout' ),
 			'type'              => 'number',
-			'description'       => __( 'Unpaid orders are cancelled after this time. Payments that still arrive within 24 hours are detected and the order is restored automatically.', 'stablecoin-payment-check' ),
+			'description'       => __( 'Unpaid orders are cancelled after this time. Payments that still arrive within 24 hours are detected and the order is restored automatically.', 'verticle51-stablecoin-checkout' ),
 			'default'           => '60',
 			'custom_attributes' => array(
 				'min'  => '15',
@@ -116,13 +116,13 @@ class SPC_Gateway extends WC_Payment_Gateway {
 	public function get_payment_options() {
 		$tokens  = (array) $this->get_option( 'tokens', array( 'USDT', 'USDC' ) );
 		$options = array();
-		foreach ( SPC_Networks::all() as $id => $net ) {
+		foreach ( V51SC_Networks::all() as $id => $net ) {
 			if ( '' === trim( (string) $this->get_option( 'wallet_' . $id ) ) ) {
 				continue;
 			}
 			foreach ( $net['tokens'] as $token ) {
 				if ( in_array( $token, $tokens, true ) ) {
-					$options[ SPC_Networks::key( $id, $token ) ] = SPC_Networks::option_label( $id, $token );
+					$options[ V51SC_Networks::key( $id, $token ) ] = V51SC_Networks::option_label( $id, $token );
 				}
 			}
 		}
@@ -152,8 +152,8 @@ class SPC_Gateway extends WC_Payment_Gateway {
 			echo wp_kses_post( wpautop( wptexturize( $this->description ) ) );
 		}
 		$options = $this->get_payment_options();
-		echo '<p class="form-row form-row-wide"><label for="spc_payment_option">' . esc_html__( 'Pay with', 'stablecoin-payment-check' ) . ' <span class="required">*</span></label>';
-		echo '<select id="spc_payment_option" name="spc_payment_option">';
+		echo '<p class="form-row form-row-wide"><label for="v51sc_payment_option">' . esc_html__( 'Pay with', 'verticle51-stablecoin-checkout' ) . ' <span class="required">*</span></label>';
+		echo '<select id="v51sc_payment_option" name="v51sc_payment_option">';
 		foreach ( $options as $key => $label ) {
 			echo '<option value="' . esc_attr( $key ) . '">' . esc_html( $label ) . '</option>';
 		}
@@ -168,7 +168,7 @@ class SPC_Gateway extends WC_Payment_Gateway {
 	public function validate_fields() {
 		$key = $this->posted_option();
 		if ( ! $key ) {
-			wc_add_notice( __( 'Please choose which stablecoin and network you will pay with.', 'stablecoin-payment-check' ), 'error' );
+			wc_add_notice( __( 'Please choose which stablecoin and network you will pay with.', 'verticle51-stablecoin-checkout' ), 'error' );
 			return false;
 		}
 		return true;
@@ -181,7 +181,7 @@ class SPC_Gateway extends WC_Payment_Gateway {
 	 */
 	private function posted_option() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce verifies the checkout nonce before calling the gateway.
-		$key = isset( $_POST['spc_payment_option'] ) ? sanitize_text_field( wp_unslash( $_POST['spc_payment_option'] ) ) : '';
+		$key = isset( $_POST['v51sc_payment_option'] ) ? sanitize_text_field( wp_unslash( $_POST['v51sc_payment_option'] ) ) : '';
 		if ( '' === $key ) {
 			$options = $this->get_payment_options();
 			if ( 1 === count( $options ) ) {
@@ -201,25 +201,25 @@ class SPC_Gateway extends WC_Payment_Gateway {
 		$order = wc_get_order( $order_id );
 		$key   = $this->posted_option();
 		if ( ! $order || ! $key ) {
-			wc_add_notice( __( 'Please choose which stablecoin and network you will pay with.', 'stablecoin-payment-check' ), 'error' );
+			wc_add_notice( __( 'Please choose which stablecoin and network you will pay with.', 'verticle51-stablecoin-checkout' ), 'error' );
 			return array( 'result' => 'failure' );
 		}
-		list( $network, $token ) = SPC_Networks::parse( $key );
+		list( $network, $token ) = V51SC_Networks::parse( $key );
 		$wallet                  = trim( (string) $this->get_option( 'wallet_' . $network ) );
 		$amount                  = self::unique_amount( (float) $order->get_total(), $network, $wallet );
 		$expiry                  = max( 15, min( 1440, (int) $this->get_option( 'expiry_minutes', 60 ) ) );
 		$now                     = time();
 
-		$order->update_meta_data( '_spc_network', $network );
-		$order->update_meta_data( '_spc_token', $token );
-		$order->update_meta_data( '_spc_wallet', $wallet );
-		$order->update_meta_data( '_spc_amount', $amount );
-		$order->update_meta_data( '_spc_since', $now - 5 * MINUTE_IN_SECONDS );
-		$order->update_meta_data( '_spc_expires', $now + $expiry * MINUTE_IN_SECONDS );
+		$order->update_meta_data( '_v51sc_network', $network );
+		$order->update_meta_data( '_v51sc_token', $token );
+		$order->update_meta_data( '_v51sc_wallet', $wallet );
+		$order->update_meta_data( '_v51sc_amount', $amount );
+		$order->update_meta_data( '_v51sc_since', $now - 5 * MINUTE_IN_SECONDS );
+		$order->update_meta_data( '_v51sc_expires', $now + $expiry * MINUTE_IN_SECONDS );
 		$order->update_status(
 			'on-hold',
 			/* translators: 1: amount, 2: token, 3: network, 4: address */
-			sprintf( __( 'Awaiting %1$s %2$s on %3$s to %4$s.', 'stablecoin-payment-check' ), $amount, $token, SPC_Networks::all()[ $network ]['label'], $wallet )
+			sprintf( __( 'Awaiting %1$s %2$s on %3$s to %4$s.', 'verticle51-stablecoin-checkout' ), $amount, $token, V51SC_Networks::all()[ $network ]['label'], $wallet )
 		);
 		$order->save();
 
@@ -251,15 +251,15 @@ class SPC_Gateway extends WC_Payment_Gateway {
 				array(
 					'limit'          => 1,
 					'return'         => 'ids',
-					'payment_method' => SPC_GATEWAY_ID,
+					'payment_method' => V51SC_GATEWAY_ID,
 					'status'         => array( 'on-hold', 'pending' ),
 					'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 						array(
-							'key'   => '_spc_amount',
+							'key'   => '_v51sc_amount',
 							'value' => $candidate,
 						),
 						array(
-							'key'   => '_spc_wallet',
+							'key'   => '_v51sc_wallet',
 							'value' => $wallet,
 						),
 					),
@@ -292,18 +292,18 @@ class SPC_Gateway extends WC_Payment_Gateway {
 		if ( ! $order || $order->get_payment_method() !== $this->id ) {
 			return;
 		}
-		wp_enqueue_style( 'spc', SPC_URL . 'assets/css/spc.css', array(), SPC_VERSION );
-		wp_enqueue_script( 'spc-thankyou', SPC_URL . 'assets/js/thankyou.js', array(), SPC_VERSION, true );
+		wp_enqueue_style( 'v51sc', V51SC_URL . 'assets/css/v51sc.css', array(), V51SC_VERSION );
+		wp_enqueue_script( 'v51sc-thankyou', V51SC_URL . 'assets/js/thankyou.js', array(), V51SC_VERSION, true );
 		wp_localize_script(
-			'spc-thankyou',
-			'spcThankyou',
+			'v51sc-thankyou',
+			'v51scThankyou',
 			array(
-				'statusUrl' => esc_url_raw( rest_url( 'spc/v1/status' ) ),
+				'statusUrl' => esc_url_raw( rest_url( 'v51sc/v1/status' ) ),
 				'orderId'   => $order->get_id(),
 				'orderKey'  => $order->get_order_key(),
 				'interval'  => 20000,
 				'i18n'      => array(
-					'copied' => __( 'Copied', 'stablecoin-payment-check' ),
+					'copied' => __( 'Copied', 'verticle51-stablecoin-checkout' ),
 				),
 			)
 		);
@@ -318,45 +318,45 @@ class SPC_Gateway extends WC_Payment_Gateway {
 	 * @return string
 	 */
 	public static function instructions_html( $order, $with_ui ) {
-		$network = (string) $order->get_meta( '_spc_network' );
-		$nets    = SPC_Networks::all();
+		$network = (string) $order->get_meta( '_v51sc_network' );
+		$nets    = V51SC_Networks::all();
 		if ( ! isset( $nets[ $network ] ) ) {
 			return '';
 		}
-		$amount  = (string) $order->get_meta( '_spc_amount' );
-		$token   = (string) $order->get_meta( '_spc_token' );
-		$wallet  = (string) $order->get_meta( '_spc_wallet' );
-		$expires = (int) $order->get_meta( '_spc_expires' );
+		$amount  = (string) $order->get_meta( '_v51sc_amount' );
+		$token   = (string) $order->get_meta( '_v51sc_token' );
+		$wallet  = (string) $order->get_meta( '_v51sc_wallet' );
+		$expires = (int) $order->get_meta( '_v51sc_expires' );
 		$paid    = $order->is_paid();
 
 		$copy = function ( $value ) use ( $with_ui ) {
-			return $with_ui ? ' <button type="button" class="spc-copy" data-copy="' . esc_attr( $value ) . '">' . esc_html__( 'Copy', 'stablecoin-payment-check' ) . '</button>' : '';
+			return $with_ui ? ' <button type="button" class="v51sc-copy" data-copy="' . esc_attr( $value ) . '">' . esc_html__( 'Copy', 'verticle51-stablecoin-checkout' ) . '</button>' : '';
 		};
 
-		$html  = '<section class="spc-box" id="spc-box">';
-		$html .= '<h2>' . esc_html__( 'Complete your payment', 'stablecoin-payment-check' ) . '</h2>';
+		$html  = '<section class="v51sc-box" id="v51sc-box">';
+		$html .= '<h2>' . esc_html__( 'Complete your payment', 'verticle51-stablecoin-checkout' ) . '</h2>';
 		if ( $paid ) {
-			$html .= '<p class="spc-status spc-status-paid">' . esc_html__( 'Payment received. Thank you!', 'stablecoin-payment-check' ) . '</p></section>';
+			$html .= '<p class="v51sc-status v51sc-status-paid">' . esc_html__( 'Payment received. Thank you!', 'verticle51-stablecoin-checkout' ) . '</p></section>';
 			return $html;
 		}
-		$html .= '<table class="spc-table"><tbody>';
-		$html .= '<tr><th>' . esc_html__( 'Send exactly', 'stablecoin-payment-check' ) . '</th><td><strong class="spc-amount">' . esc_html( $amount . ' ' . $token ) . '</strong>' . $copy( $amount ) . '</td></tr>';
-		$html .= '<tr><th>' . esc_html__( 'Network', 'stablecoin-payment-check' ) . '</th><td>' . esc_html( $nets[ $network ]['label'] ) . '</td></tr>';
-		$html .= '<tr><th>' . esc_html__( 'To address', 'stablecoin-payment-check' ) . '</th><td><code class="spc-address">' . esc_html( $wallet ) . '</code>' . $copy( $wallet ) . '</td></tr>';
+		$html .= '<table class="v51sc-table"><tbody>';
+		$html .= '<tr><th>' . esc_html__( 'Send exactly', 'verticle51-stablecoin-checkout' ) . '</th><td><strong class="v51sc-amount">' . esc_html( $amount . ' ' . $token ) . '</strong>' . $copy( $amount ) . '</td></tr>';
+		$html .= '<tr><th>' . esc_html__( 'Network', 'verticle51-stablecoin-checkout' ) . '</th><td>' . esc_html( $nets[ $network ]['label'] ) . '</td></tr>';
+		$html .= '<tr><th>' . esc_html__( 'To address', 'verticle51-stablecoin-checkout' ) . '</th><td><code class="v51sc-address">' . esc_html( $wallet ) . '</code>' . $copy( $wallet ) . '</td></tr>';
 		if ( $expires ) {
-			$html .= '<tr><th>' . esc_html__( 'Pay before', 'stablecoin-payment-check' ) . '</th><td>' . esc_html( wp_date( get_option( 'time_format' ), $expires ) ) . '</td></tr>';
+			$html .= '<tr><th>' . esc_html__( 'Pay before', 'verticle51-stablecoin-checkout' ) . '</th><td>' . esc_html( wp_date( get_option( 'time_format' ), $expires ) ) . '</td></tr>';
 		}
 		$html .= '</tbody></table>';
-		$html .= '<p class="spc-note">' . esc_html(
+		$html .= '<p class="v51sc-note">' . esc_html(
 			sprintf(
 				/* translators: 1: token, 2: network */
-				__( 'Send the exact amount, including the last digits: they identify your order. Only send %1$s on %2$s; other tokens or networks cannot be detected. If you pay from an exchange, make sure the withdrawal fee is not taken out of the amount.', 'stablecoin-payment-check' ),
+				__( 'Send the exact amount, including the last digits: they identify your order. Only send %1$s on %2$s; other tokens or networks cannot be detected. If you pay from an exchange, make sure the withdrawal fee is not taken out of the amount.', 'verticle51-stablecoin-checkout' ),
 				$token,
 				$nets[ $network ]['label']
 			)
 		) . '</p>';
 		if ( $with_ui ) {
-			$html .= '<p class="spc-status" id="spc-status" role="status" aria-live="polite">' . esc_html__( 'Waiting for your payment… this page updates automatically.', 'stablecoin-payment-check' ) . '</p>';
+			$html .= '<p class="v51sc-status" id="v51sc-status" role="status" aria-live="polite">' . esc_html__( 'Waiting for your payment… this page updates automatically.', 'verticle51-stablecoin-checkout' ) . '</p>';
 		}
 		$html .= '</section>';
 		return $html;
@@ -374,12 +374,12 @@ class SPC_Gateway extends WC_Payment_Gateway {
 			return;
 		}
 		if ( $plain_text ) {
-			$nets = SPC_Networks::all();
-			$net  = (string) $order->get_meta( '_spc_network' );
-			echo esc_html__( 'Complete your payment', 'stablecoin-payment-check' ) . "\n";
-			echo esc_html__( 'Send exactly', 'stablecoin-payment-check' ) . ': ' . esc_html( $order->get_meta( '_spc_amount' ) . ' ' . $order->get_meta( '_spc_token' ) ) . "\n";
-			echo esc_html__( 'Network', 'stablecoin-payment-check' ) . ': ' . esc_html( isset( $nets[ $net ] ) ? $nets[ $net ]['label'] : $net ) . "\n";
-			echo esc_html__( 'To address', 'stablecoin-payment-check' ) . ': ' . esc_html( $order->get_meta( '_spc_wallet' ) ) . "\n\n";
+			$nets = V51SC_Networks::all();
+			$net  = (string) $order->get_meta( '_v51sc_network' );
+			echo esc_html__( 'Complete your payment', 'verticle51-stablecoin-checkout' ) . "\n";
+			echo esc_html__( 'Send exactly', 'verticle51-stablecoin-checkout' ) . ': ' . esc_html( $order->get_meta( '_v51sc_amount' ) . ' ' . $order->get_meta( '_v51sc_token' ) ) . "\n";
+			echo esc_html__( 'Network', 'verticle51-stablecoin-checkout' ) . ': ' . esc_html( isset( $nets[ $net ] ) ? $nets[ $net ]['label'] : $net ) . "\n";
+			echo esc_html__( 'To address', 'verticle51-stablecoin-checkout' ) . ': ' . esc_html( $order->get_meta( '_v51sc_wallet' ) ) . "\n\n";
 			return;
 		}
 		echo self::instructions_html( $order, false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
@@ -392,8 +392,8 @@ class SPC_Gateway extends WC_Payment_Gateway {
 	 */
 	public function process_admin_options() {
 		$saved = parent::process_admin_options();
-		$api   = new SPC_API( $this->get_option( 'api_key' ) );
-		foreach ( SPC_Networks::all() as $id => $net ) {
+		$api   = new V51SC_API( $this->get_option( 'api_key' ) );
+		foreach ( V51SC_Networks::all() as $id => $net ) {
 			$wallet = trim( (string) $this->get_option( 'wallet_' . $id ) );
 			if ( '' === $wallet ) {
 				continue;
@@ -405,14 +405,14 @@ class SPC_Gateway extends WC_Payment_Gateway {
 			if ( empty( $res['valid'] ) || ( isset( $res['valid_for_network'] ) && false === $res['valid_for_network'] ) ) {
 				WC_Admin_Settings::add_error(
 					/* translators: 1: network name, 2: details */
-					sprintf( __( 'The %1$s address looks wrong: %2$s', 'stablecoin-payment-check' ), $net['label'], implode( ' ', (array) ( $res['warnings'] ?? array( __( 'invalid address', 'stablecoin-payment-check' ) ) ) ) )
+					sprintf( __( 'The %1$s address looks wrong: %2$s', 'verticle51-stablecoin-checkout' ), $net['label'], implode( ' ', (array) ( $res['warnings'] ?? array( __( 'invalid address', 'verticle51-stablecoin-checkout' ) ) ) ) )
 				);
 			} elseif ( ! empty( $res['requires_memo'] ) ) {
 				/* translators: %s: network name */
-				WC_Admin_Settings::add_error( sprintf( __( 'The %s address needs a memo/tag, which customers cannot add automatically. Use a personal wallet address instead.', 'stablecoin-payment-check' ), $net['label'] ) );
+				WC_Admin_Settings::add_error( sprintf( __( 'The %s address needs a memo/tag, which customers cannot add automatically. Use a personal wallet address instead.', 'verticle51-stablecoin-checkout' ), $net['label'] ) );
 			} elseif ( ! empty( $res['sanctioned'] ) ) {
 				/* translators: %s: network name */
-				WC_Admin_Settings::add_error( sprintf( __( 'The %s address is on the OFAC sanctions list.', 'stablecoin-payment-check' ), $net['label'] ) );
+				WC_Admin_Settings::add_error( sprintf( __( 'The %s address is on the OFAC sanctions list.', 'verticle51-stablecoin-checkout' ), $net['label'] ) );
 			}
 		}
 		return $saved;
@@ -427,23 +427,23 @@ class SPC_Gateway extends WC_Payment_Gateway {
 		}
 		$settings = admin_url( 'admin.php?page=wc-settings&tab=checkout&section=' . $this->id );
 		if ( 'USD' !== get_woocommerce_currency() ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html__( 'Stablecoin Payment Check is enabled but hidden at checkout: your store currency must be USD.', 'stablecoin-payment-check' ) . '</p></div>';
+			echo '<div class="notice notice-warning"><p>' . esc_html__( 'Verticle51 Stablecoin Checkout is enabled but hidden at checkout: your store currency must be USD.', 'verticle51-stablecoin-checkout' ) . '</p></div>';
 		}
 		if ( '' === trim( (string) $this->get_option( 'api_key' ) ) ) {
 			echo '<div class="notice notice-warning"><p>' . wp_kses_post(
 				sprintf(
 					/* translators: %s: settings URL */
-					__( 'Stablecoin Payment Check is in <strong>trial mode</strong> (no API key): only a few payment checks per day are possible. <a href="%s">Add your API key</a> before going live.', 'stablecoin-payment-check' ),
+					__( 'Verticle51 Stablecoin Checkout is in <strong>trial mode</strong> (no API key): only a few payment checks per day are possible. <a href="%s">Add your API key</a> before going live.', 'verticle51-stablecoin-checkout' ),
 					esc_url( $settings )
 				)
 			) . '</p></div>';
 		}
-		$err = get_option( 'spc_last_error' );
+		$err = get_option( 'v51sc_last_error' );
 		if ( is_array( $err ) && ! empty( $err['time'] ) && time() - (int) $err['time'] < DAY_IN_SECONDS ) {
 			echo '<div class="notice notice-error"><p>' . esc_html(
 				sprintf(
 					/* translators: 1: error message */
-					__( 'Stablecoin Payment Check could not reach the payment-check service: %1$s', 'stablecoin-payment-check' ),
+					__( 'Verticle51 Stablecoin Checkout could not reach the payment-check service: %1$s', 'verticle51-stablecoin-checkout' ),
 					(string) $err['message']
 				)
 			) . '</p></div>';

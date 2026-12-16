@@ -1,8 +1,8 @@
 <?php
 /**
- * Minimal client for the Stablecoin Payment Check API.
+ * Minimal client for the Verticle51 PayCheck API.
  *
- * @package StablecoinPaymentCheck
+ * @package Verticle51StablecoinCheckout
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * HTTP client. Uses the paid endpoints with an API key, or the free /preview endpoint without one.
  */
-class SPC_API {
+class V51SC_API {
 
 	const DEFAULT_BASE = 'https://paycheck-api-2rrb.onrender.com';
 
@@ -36,7 +36,7 @@ class SPC_API {
 	 * @return string
 	 */
 	public static function base_url() {
-		return untrailingslashit( apply_filters( 'spc_api_base_url', self::DEFAULT_BASE ) );
+		return untrailingslashit( apply_filters( 'v51sc_api_base_url', self::DEFAULT_BASE ) );
 	}
 
 	/**
@@ -93,7 +93,7 @@ class SPC_API {
 		);
 		$headers = array(
 			'Accept'     => 'application/json',
-			'User-Agent' => 'stablecoin-payment-check-woocommerce/' . SPC_VERSION . '; ' . home_url(),
+			'User-Agent' => 'verticle51-stablecoin-checkout-woocommerce/' . V51SC_VERSION . '; ' . home_url(),
 		);
 		if ( $this->has_key() ) {
 			$headers['Authorization'] = 'Bearer ' . $this->api_key;
@@ -130,7 +130,7 @@ class SPC_API {
 			if ( is_array( $message ) ) {
 				$message = wp_json_encode( $message );
 			}
-			return new WP_Error( 'spc_http_' . $code, sprintf( 'HTTP %d %s', $code, (string) $message ), array( 'status' => $code ) );
+			return new WP_Error( 'v51sc_http_' . $code, sprintf( 'HTTP %d %s', $code, (string) $message ), array( 'status' => $code ) );
 		}
 		return $body;
 	}

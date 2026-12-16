@@ -1,13 +1,13 @@
-/* Stablecoin Payment Check: copy buttons + live payment status on the order-received page. */
+/* Verticle51 Stablecoin Checkout: copy buttons + live payment status on the order-received page. */
 ( function () {
 	'use strict';
-	var cfg = window.spcThankyou;
+	var cfg = window.v51scThankyou;
 	if ( ! cfg ) {
 		return;
 	}
 
 	document.addEventListener( 'click', function ( e ) {
-		var btn = e.target.closest ? e.target.closest( '.spc-copy' ) : null;
+		var btn = e.target.closest ? e.target.closest( '.v51sc-copy' ) : null;
 		if ( ! btn ) {
 			return;
 		}
@@ -30,7 +30,7 @@
 		}
 	} );
 
-	var statusEl = document.getElementById( 'spc-status' );
+	var statusEl = document.getElementById( 'v51sc-status' );
 	if ( ! statusEl ) {
 		return;
 	}
@@ -46,7 +46,7 @@
 			.then( function ( data ) {
 				if ( data && data.message ) {
 					statusEl.textContent = data.message;
-					statusEl.className = 'spc-status spc-status-' + data.state;
+					statusEl.className = 'v51sc-status v51sc-status-' + data.state;
 				}
 				if ( data && stopStates[ data.state ] ) {
 					return;
